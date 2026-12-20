@@ -44,6 +44,7 @@ Your router updates its own model catalog from a signed feed: new free models, q
 - [How it compares](#how-it-compares)
 - [Features](#features)
 - [Quick start](#quick-start)
+- [Setting up on another PC](#setting-up-on-another-pc)
 - [Desktop app](#desktop-app)
 - [Works with OpenAI-compatible clients](#works-with-openai-compatible-clients)
 - [Languages](#languages)
@@ -179,6 +180,99 @@ The first visit creates the dashboard account. The default install publishes the
 On Windows, the easiest path is the desktop app from the **[Microsoft Store](https://apps.microsoft.com/detail/9PBN6G8K2B7F)**: it is signed (so Smart App Control lets it run) and updates itself. The `.exe` installer on [Releases](https://github.com/tashfeenahmed/freellmapi/releases/latest) is the same app, unsigned (below). On Android, see the experimental [Termux guide](docs/en/install/02-android-termux.md).
 
 Everything else — Docker Compose, local development, declarative startup config, production builds, LAN access, and backups — is in **[docs/en/install/01-install.md](docs/en/install/01-install.md)**.
+
+## Setting up on another PC
+
+This repository is a personal copy of [`tashfeenahmed/freellmapi`](https://github.com/tashfeenahmed/freellmapi) (MIT). Secrets and local state (`.env`, `server/data/`, `*.db`, `.encryption-key`) are gitignored, so you generate a fresh encryption key and re-add your provider API keys on each machine.
+
+### Prerequisites
+
+- **From source:** Git, Node.js `>=20.18.0 <25.0.0`, and npm `>=10.0.0`
+- **With Docker:** Git, Docker, and Docker Compose
+
+### Option A: Run from source (recommended for local dev)
+
+**macOS / Linux / WSL (Bash):**
+
+```bash
+git clone https://github.com/prajvalprasanna/freellmapi.git
+cd freellmapi
+./scripts/dev-bootstrap.sh
+npm run dev
+```
+
+**Windows (PowerShell):**
+
+```powershell
+git clone https://github.com/prajvalprasanna/freellmapi.git
+cd freellmapi
+.\scripts\dev-bootstrap.ps1
+npm run dev
+```
+
+The bootstrap script installs dependencies (`npm install`) and creates a fresh `.env` with a randomly generated `ENCRYPTION_KEY` and `PORT=3001` (it leaves an existing `.env` untouched).
+
+Once running:
+
+- **Dashboard:** http://localhost:5173
+- **OpenAI-compatible API:** `http://localhost:3001/v1`
+
+To compile production bundles across workspaces instead of running dev mode:
+
+```bash
+npm run build
+```
+
+### Option B: Run with Docker Compose
+
+**macOS / Linux / WSL (Bash):**
+
+```bash
+git clone https://github.com/prajvalprasanna/freellmapi.git
+cd freellmapi
+ENCRYPTION_KEY="$(openssl rand -hex 32)"
+printf "ENCRYPTION_KEY=%s\nPORT=3001\n" "$ENCRYPTION_KEY" > .env
+docker compose up -d
+```
+
+**Windows (PowerShell):**
+
+```powershell
+git clone https://github.com/prajvalprasanna/freellmapi.git
+cd freellmapi
+$Bytes = New-Object Byte[] 32
+[Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($Bytes)
+$ENCRYPTION_KEY = -join ($Bytes | ForEach-Object { "{0:x2}" -f $_ })
+"ENCRYPTION_KEY=$ENCRYPTION_KEY`nPORT=3001" | Out-File -Encoding utf8 .env
+docker compose up -d
+```
+
+Open http://localhost:3001 (UI and API are served from the same port in Docker).
+
+### Re-configuring API keys
+
+1. Open the dashboard (`http://localhost:5173` for dev, `http://localhost:3001` for Docker) and create your local dashboard account on first visit.
+2. Go to **Keys** and add your provider API keys (they are AES-256-GCM encrypted in `server/data/freeapi.db` using `ENCRYPTION_KEY`).
+3. Copy your unified `freellmapi-...` key from the **Keys** page header and point your OpenAI-compatible client or coding agent at the server (for example: `npx freellmapi setup-claude --url http://localhost:3001 --api-key <unified-key>`).
+
+> **Keep `.env`'s `ENCRYPTION_KEY` unchanged** once you add provider keys — changing it without running `server`'s key-rotation script makes stored keys undecryptable.
+
+### Keeping models and code up to date
+
+- **Signed catalog sync (automatic):** Every 12 hours (and 10 seconds after startup), the server fetches a signed Ed25519-verified catalog from `https://api.freellmapi.co/v1/latest`. Free installs get the **monthly snapshot** (models appear ~30 days after entering the live feed); adding a Premium `fla_` key under **Premium** switches to the live feed. Trigger an immediate refresh from **Premium** or `POST /api/premium/sync`. Set `CATALOG_SYNC_DISABLED=1` to disable.
+- **Custom endpoints (daily):** Any custom OpenAI-compatible endpoint you add is polled every 24 hours (`CUSTOM_MODEL_SYNC_INTERVAL_MS`, `0` to disable) to add newly listed chat models without deleting existing ones. Optional `CUSTOM_MODEL_SYNC_FREE_PATTERNS` restricts auto-adds to matching model IDs.
+- **Allowlisted built-in discovery:** Only registered OpenAI-compatible platforms with no rows in the signed catalog (`longcat`, `siliconflow`) support `/models` discovery (`BUILTIN_MODEL_DISCOVERY=manual` by default; `auto` or `off`).
+- **Auto-retirement:** Models returning definitive upstream EOL responses (e.g., `410`) are automatically disabled; probable signals require 2 distinct requests within an hour.
+- **Upstream code updates:** Catalog sync updates models, quotas, and provider quirks for already-supported providers without a `git pull`. To pull new provider adapters, migrations, or bug fixes from upstream:
+
+```bash
+git remote add upstream https://github.com/tashfeenahmed/freellmapi.git  # one-time if missing
+git fetch upstream
+git merge upstream/main
+npm install
+```
+
+On Windows/macOS/Linux, restart `npm run dev` (or run `docker compose up -d --build` for Docker) after updating; database migrations run automatically on startup.
 
 ## Desktop app
 
