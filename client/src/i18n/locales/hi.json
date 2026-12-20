@@ -69,7 +69,9 @@
     "oidcErrorNotAllowed": "आपके खाते को इस डैशबोर्ड में साइन इन करने की अनुमति नहीं है।",
     "oidcErrorUnverifiedEmail": "साइन इन करने से पहले आपके पहचान प्रदाता द्वारा ईमेल सत्यापित होना आवश्यक है।",
     "oidcErrorNoAccount": "कोई मिलान खाता मौजूद नहीं है और स्वचालित खाता निर्माण अक्षम है।",
-    "oidcErrorFailed": "सिंगल साइन-ऑन विफल रहा। कृपया पुनः प्रयास करें।"
+    "oidcErrorFailed": "सिंगल साइन-ऑन विफल रहा। कृपया पुनः प्रयास करें।",
+    "serverUnreachableNotice": "सर्वर तक नहीं पहुँच पा रहे। इस पेज पर आपका काम सुरक्षित है।",
+    "reauthProxyTitle": "प्रॉक्सी बदलने के लिए अपना पासवर्ड डालें"
   },
   "common": {
     "save": "सहेजें",
@@ -101,6 +103,7 @@
     "success": "सफलता",
     "failures": "असफलताएँ",
     "dismiss": "ख़ारिज करें",
+    "undo": "पूर्ववत करें",
     "status": "स्थिति"
   },
   "settings": {
@@ -180,14 +183,16 @@
     "updateNow": "अभी अपडेट करें",
     "updatingContainer": "नई इमेज खींची जा रही है और रीस्टार्ट हो रहा है। FreeLLMAPI वापस आने पर यह पेज रीलोड होगा।",
     "updateNowFailed": "अपडेटर ने अनुरोध स्वीकार नहीं किया। जाँचें कि watchtower कंटेनर चल रहा है।",
-    "updateNowTimeout": "5 मिनट बाद भी FreeLLMAPI रीस्टार्ट नहीं हुआ। watchtower कंटेनर के लॉग देखें।",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
     "injectSystemDateOff": "Off",
     "injectSystemDateWebSearch": "Web search",
     "injectSystemDateAlways": "Always",
     "readyOnlyModels": "सिर्फ़ वे मॉडल दिखाएँ जो अभी चल सकते हैं",
-    "readyOnlyModelsHelp": "मॉडल सूची लोड करने वाले ऐप, जैसे Open WebUI, सिर्फ़ वे मॉडल देखेंगे जो इस समय अनुरोध ले सकते हैं। कोई मॉडल तैयार होते ही फिर से दिखेगा। ऐप अब भी पूरी सूची माँग सकता है।"
+    "readyOnlyModelsHelp": "मॉडल सूची लोड करने वाले ऐप, जैसे Open WebUI, सिर्फ़ वे मॉडल देखेंगे जो इस समय अनुरोध ले सकते हैं। कोई मॉडल तैयार होते ही फिर से दिखेगा। ऐप अब भी पूरी सूची माँग सकता है।",
+    "keepPartialAnswers": "अधूरे जवाब रखें",
+    "keepPartialAnswersHelp": "अगर कोई प्रदाता स्ट्रीम हो रहे चैट जवाब के बीच विफल हो जाए, तो जवाब त्रुटि के बजाय अब तक के टेक्स्ट पर खत्म होता है। केवल /v1/chat/completions के लिए।",
+    "updateNowSlow": "सामान्य से अधिक समय लग रहा है। पूरा होने पर पेज फिर से लोड होगा।"
   },
   "models": {
     "title": "मॉडल",
@@ -307,9 +312,31 @@
     "bulkToggle": "दिखाए गए सभी मॉडल चालू या बंद करें",
     "enableAll": "सभी चालू करें",
     "disableAll": "सभी बंद करें",
-    "enableAllHint": "दिखाए गए सभी मॉडल चालू करें, फिर सहेजें",
-    "disableAllHint": "दिखाए गए सभी मॉडल बंद करें, फिर सहेजें",
-    "enabledOfShown": "दिखाए गए {shown} में से {enabled} मॉडल चेन में हैं"
+    "enableAllHint": "दिखाए गए सभी मॉडल चालू करें",
+    "disableAllHint": "दिखाए गए सभी मॉडल बंद करें",
+    "enabledOfShown": "दिखाए गए {shown} में से {enabled} मॉडल चेन में हैं",
+    "bulkConfirmEnable": "दिखाए गए {count} मॉडल चालू करें?",
+    "bulkConfirmDisable": "दिखाए गए {count} मॉडल बंद करें?",
+    "bulkConfirmScope": "केवल सूची में दिखाए गए मॉडल बदलेंगे। बाकी सभी मॉडल वैसे ही रहेंगे।",
+    "bulkEnabledDone": "{count} मॉडल चालू किए गए।",
+    "bulkDisabledDone": "{count} मॉडल बंद किए गए।",
+    "egressHeading": "नेटवर्क रूट",
+    "egressInherit": "डिफ़ॉल्ट",
+    "egressDirect": "सीधा कनेक्शन",
+    "egressProxy": "प्रॉक्सी के माध्यम से",
+    "egressProxyUrl": "प्रॉक्सी या VPN पता",
+    "egressGlobalProxy": "ग्लोबल प्रॉक्सी",
+    "egressViaProxy": "प्रॉक्सी {host} के माध्यम से",
+    "egressInheritNow": "कुंजी, प्रदाता और ग्लोबल सेटिंग्स का उपयोग करता है। अभी: {route}।",
+    "egressProxyEmpty": "खाली होने पर ग्लोबल प्रॉक्सी पता उपयोग होता है।",
+    "egressHint": "केवल इस प्रदाता का मॉडल यह रूट उपयोग करता है। हेल्थ चेक और पुनः प्रयास भी इसका उपयोग करते हैं।",
+    "egressTest": "रूट जाँचें",
+    "egressTestOk": "{ms} ms में प्रदाता तक पहुँचा",
+    "egressTestFail": "प्रदाता तक नहीं पहुँच सका: {reason}",
+    "egressBadgeProxy": "प्रॉक्सी",
+    "egressAccordion": "प्रॉक्सी सेटिंग्स",
+    "egressInheritShort": "डिफ़ॉल्ट ({route})",
+    "aliasMergeLoadFailed": "सहेजे गए उपनाम लोड नहीं हो सके। संपादित करने के लिए फिर से लोड करें।"
   },
   "strategies": {
     "explore": "बिना मापे गए मॉडल एक्सप्लोर करें",
@@ -320,7 +347,7 @@
     "keySelectionRoundRobin": "बारी-बारी से",
     "keySelectionHint": "एक ही प्रदाता की कई कुंजियों में से चुनने का तरीका। स्वतः मौजूदा रोटेशन बनाए रखता है; सबसे कम शेष कुंजियों को देखे गए कोटा से क्रमबद्ध करता है और सबसे अधिक शेष वाली कुंजी पहले आज़माता है। बारी-बारी से कुंजियों का क्रम से उपयोग करता है, हर कुंजी पर एक अनुरोध।",
     "cooldownCeiling": "सबसे लंबा स्वचालित कूलडाउन",
-    "cooldownCeilingHint": "सीमित करता है कि राउटर के अपने अनुमान किसी विफल कुंजी और मॉडल जोड़ी को कितनी देर तक रोक सकते हैं। सीढ़ी सामान्यतः 2 मिनट, 10 मिनट, 1 घंटा, 24 घंटे तक बढ़ती है, और क्रेडिट या स्तर की त्रुटियाँ एक दिन के लिए रोकती हैं। प्रदाता द्वारा बताए गए पुनः प्रयास समय कभी छोटे नहीं किए जाते।",
+    "cooldownCeilingHint": "केवल रेट-लिमिट विराम पर लागू होता है। सीमित करता है कि राउटर के अपने अनुमान किसी विफल कुंजी और मॉडल जोड़ी को कितनी देर तक रोक सकते हैं। सीढ़ी सामान्यतः 2 मिनट, 10 मिनट, 1 घंटा, 24 घंटे तक बढ़ती है, और क्रेडिट या स्तर की त्रुटियाँ एक दिन के लिए रोकती हैं। प्रदाता द्वारा बताए गए पुनः प्रयास समय कभी छोटे नहीं किए जाते।",
     "cooldownCeilingDefault": "डिफ़ॉल्ट (24 घंटे तक)",
     "cooldownCeiling10m": "10 मिनट",
     "cooldownCeiling1h": "1 घंटा",
@@ -770,7 +797,13 @@
     "groupHandleCopyFailed": "Couldn't copy to the clipboard",
     "capUsagePercent": "{used} of {cap} ({pct}%)",
     "capWarning80": "Over 80% of this cap — the server logs a budget alert at this point.",
-    "capExhaustedWarning": "Cap reached — new requests are rejected until the monthly reset."
+    "capExhaustedWarning": "Cap reached — new requests are rejected until the monthly reset.",
+    "modelRoutes": "अपने रूट वाले मॉडल",
+    "modelRoutesHint": "ये मॉडल ऊपर की सेटिंग्स को अनदेखा करते हैं। इन्हें मॉडल पेज पर बदलें।",
+    "modelRoutesReset": "रीसेट",
+    "modelRoutesResetAll": "सभी रीसेट करें",
+    "proxyInherited": "{source} से उपयोग में है। इसे रखने के लिए फ़ील्ड खाली छोड़ें।",
+    "proxyFromEnvLocked": "{source} सर्वर पर सेट है और इस फ़ील्ड से ऊपर है।"
   },
   "backups": {
     "title": "Backups",
@@ -895,7 +928,47 @@
     "sortHint": "क्रमबद्धता केवल लोड की गई {count} पंक्तियों पर लागू होती है",
     "cacheHitRate": "कैश हिट दर",
     "cacheSavedTokens": "{tokens} टोकन बचे",
-    "cacheHitRateHint": "सर्वर शुरू होने के बाद से {hits} हिट बनाम {misses} मिस · {requests} प्रदाता कॉल बचाए गए"
+    "cacheHitRateHint": "सर्वर शुरू होने के बाद से {hits} हिट बनाम {misses} मिस · {requests} प्रदाता कॉल बचाए गए",
+    "wrapped": {
+      "button": "2026 Wrapped",
+      "new": "नया",
+      "title": "FreeLLMAPI Wrapped",
+      "retry": "फिर से कोशिश करें",
+      "error": "Wrapped सारांश लोड नहीं हो सका।",
+      "emptyTitle": "अभी कोई गतिविधि नहीं",
+      "video": {
+        "heading": "अपना {year} Wrapped बनाएं",
+        "intro": "आपके साल का संगीत के साथ एक छोटा वीडियो और फ़ोटो। हमारा सर्वर इसे बनाता है और आपको freellmapi.co पर एक निजी लिंक देता है। इसमें कुछ मिनट लगते हैं।",
+        "sendTotals": "अनुरोध और टोकन का कुल योग",
+        "sendDaily": "प्रति दिन अनुरोध",
+        "sendTop": "शीर्ष 5 मॉडल और प्रदाता",
+        "sendTried": "आपने कितने मॉडल आज़माए",
+        "notPrompts": "कोई प्रॉम्प्ट या जवाब नहीं",
+        "notEndpoints": "कोई कस्टम एंडपॉइंट URL या मॉडल नाम नहीं",
+        "period": "{from} से {to} · {requests} अनुरोध",
+        "make": "मेरा Wrapped बनाएं",
+        "sending": "भेजा जा रहा है…",
+        "sampleLabel": "काल्पनिक संख्याओं वाला Wrapped नमूना वीडियो",
+        "empty": "अपना Wrapped वीडियो बनाने के लिए इस साल कुछ अनुरोध भेजें।",
+        "queueTitle": "आप कतार में हैं",
+        "readyTitle": "आपका Wrapped तैयार है",
+        "queued": "कतार में #{position}। लगभग {minutes} मिनट।",
+        "rendering": "आपकी स्लाइड अभी बन रही हैं। लगभग {minutes} मिनट।",
+        "ready": "देखने, वीडियो डाउनलोड करने और फ़ोटो सहेजने के लिए इसे खोलें।",
+        "failed": "हमारी ओर से कुछ गड़बड़ हो गई। फिर से कोशिश करें।",
+        "checking": "स्थिति जांची जा रही है।",
+        "copy": "लिंक कॉपी करें",
+        "shareNote": "यह शेयर करने वाला लिंक है। जिसके पास भी यह है, वह देख सकता है। यह {date} को समाप्त होगा।",
+        "shareNoteNoDate": "यह शेयर करने वाला लिंक है। जिसके पास भी यह है, वह देख सकता है।",
+        "open": "मेरा Wrapped खोलें",
+        "again": "फिर से कोशिश करें",
+        "errorLimit": "आपने आज कई Wrapped बना लिए हैं। कल फिर से कोशिश करें।",
+        "errorBusy": "अभी बहुत लोग अपना Wrapped बना रहे हैं। कुछ मिनट बाद फिर से कोशिश करें।",
+        "errorSend": "Wrapped सेवा से संपर्क नहीं हो सका। अपना कनेक्शन जांचें और फिर से कोशिश करें।"
+      }
+    },
+    "loadFailedTitle": "एनालिटिक्स लोड नहीं हो सके",
+    "loadFailedDescription": "सर्वर ने जवाब नहीं दिया। आपका डेटा सुरक्षित है।"
   },
   "logs": {
     "title": "लॉग",
@@ -969,6 +1042,7 @@
     "reasoningHigh": "ज़्यादा",
     "thinkingBudget": "सोचने का बजट",
     "errorTitle": "अनुरोध विफल",
+    "saveFailed": "यह बातचीत सेव नहीं हो सकी।",
     "attach": "फ़ाइलें संलग्न करें",
     "addMenu": "Add files and tools",
     "attachTooMany": "आप प्रति संदेश अधिकतम {count} फ़ाइलें संलग्न कर सकते हैं।",
@@ -1069,7 +1143,10 @@
     "searchPlaceholder": "Search models…",
     "providerFilterLabel": "Filter by provider",
     "providerAll": "All providers",
-    "noMatch": "No models match your search."
+    "noMatch": "No models match your search.",
+    "unavailableTitle": "अभी उपलब्ध नहीं",
+    "unavailableHint": "बंद, बिना की, या किसी एकीकृत मॉडल का हिस्सा। Fusion इन्हें छोड़ देता है।",
+    "removeMember": "हटाएँ"
   },
   "premium": {
     "title": "प्रीमियम",
@@ -1338,7 +1415,20 @@
     "strategyBalanced": "Balanced",
     "strategySmartest": "Smartest",
     "strategyFastest": "Fastest",
-    "strategyReliable": "Most reliable"
+    "strategyReliable": "Most reliable",
+    "rules": "कीवर्ड नियम",
+    "rulesHint": "नाम से कैटलॉग मॉडल इस चेन में जोड़ें",
+    "rulesInclude": "वे मॉडल जोड़ें जिनके नाम में हो",
+    "rulesIncludePlaceholder": "coder, devstral",
+    "rulesExclude": "उन नामों को छोड़कर जिनमें हो",
+    "rulesExcludePlaceholder": "mini",
+    "rulesMatches": "अभी मेल खाते: {count}",
+    "rulesMore": "+{count} और",
+    "rulesNone": "इन शब्दों से कोई कैटलॉग मॉडल मेल नहीं खाता।",
+    "rulesNote": "कैटलॉग अपडेट होने पर नए मेल खाते मॉडल इस चेन में जुड़ जाते हैं। आपका हटाया मॉडल बाहर ही रहता है।",
+    "rulesSaved": "जोड़ता है: {words}",
+    "rulesSavedHint": "नाम में ये शब्द वाले कैटलॉग मॉडल अपने आप इस चेन में जुड़ते हैं।",
+    "rulesFailed": "कीवर्ड नियम सहेजे नहीं जा सके।"
   },
   "updates": {
     "versionAvailable": "संस्करण {version} उपलब्ध है",
@@ -1348,7 +1438,10 @@
     "offline": "अपना इंटरनेट कनेक्शन जाँचें और फिर से कोशिश करें।",
     "storeTitle": "अपडेट Microsoft Store से आते हैं",
     "storeDetail": "सेटअप .exe का उपयोग न करें। यह अलग डेटा वाला दूसरा ऐप इंस्टॉल करता है।",
-    "openStore": "Store खोलें"
+    "openStore": "Store खोलें",
+    "checksOffTitle": "अपडेट जाँच बंद है",
+    "checksOffDetail": "सर्वर पर FREELLMAPI_UPDATE_CHECK=off सेट है।",
+    "checksOffSwitch": "सर्वर सेटिंग ने बंद किया है।"
   },
   "search": {
     "tab": "Search",

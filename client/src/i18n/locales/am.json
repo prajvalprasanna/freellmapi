@@ -69,7 +69,9 @@
     "oidcErrorNotAllowed": "Your account is not permitted to sign in to this dashboard.",
     "oidcErrorUnverifiedEmail": "Your identity provider must verify your email address before signing in.",
     "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
-    "oidcErrorFailed": "Single sign-on failed. Please try again."
+    "oidcErrorFailed": "Single sign-on failed. Please try again.",
+    "serverUnreachableNotice": "ሰርቨሩን ማግኘት አልተቻለም። በዚህ ገጽ ላይ ያለው ሥራዎ ይቆያል።",
+    "reauthProxyTitle": "ፕሮክሲውን ለመቀየር የይለፍ ቃልዎን ያስገቡ"
   },
   "common": {
     "save": "አስቀምጥ",
@@ -101,6 +103,7 @@
     "success": "ስኬት",
     "failures": "ውድቀቶች",
     "dismiss": "አሰናብት",
+    "undo": "Undo",
     "status": "ሁኔታ"
   },
   "settings": {
@@ -180,14 +183,16 @@
     "updateNow": "አሁን አዘምን",
     "updatingContainer": "አዲሱን ምስል እያወረደ እንደገና በመጀመር ላይ። FreeLLMAPI ሲመለስ ይህ ገጽ እንደገና ይጫናል።",
     "updateNowFailed": "አዘማኙ ጥያቄውን አልተቀበለም። የwatchtower ኮንቴይነር እየሰራ መሆኑን ያረጋግጡ።",
-    "updateNowTimeout": "FreeLLMAPI ከ5 ደቂቃ በኋላም እንደገና አልጀመረም። የwatchtower ኮንቴይነርን ምዝግብ ማስታወሻዎች ይመልከቱ።",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
     "injectSystemDateOff": "Off",
     "injectSystemDateWebSearch": "Web search",
     "injectSystemDateAlways": "Always",
     "readyOnlyModels": "አሁን መስራት የሚችሉ ሞዴሎችን ብቻ ዘርዝር",
-    "readyOnlyModelsHelp": "የሞዴል ዝርዝሩን የሚጭኑ መተግበሪያዎች፣ ለምሳሌ Open WebUI፣ አሁን ጥያቄ መቀበል የሚችሉ ሞዴሎችን ብቻ ያያሉ። ሞዴሉ እንደቻለ ወዲያው ተመልሶ ይታያል። መተግበሪያ አሁንም ሙሉውን ዝርዝር መጠየቅ ይችላል።"
+    "readyOnlyModelsHelp": "የሞዴል ዝርዝሩን የሚጭኑ መተግበሪያዎች፣ ለምሳሌ Open WebUI፣ አሁን ጥያቄ መቀበል የሚችሉ ሞዴሎችን ብቻ ያያሉ። ሞዴሉ እንደቻለ ወዲያው ተመልሶ ይታያል። መተግበሪያ አሁንም ሙሉውን ዝርዝር መጠየቅ ይችላል።",
+    "keepPartialAnswers": "ከፊል መልሶችን አቆይ",
+    "keepPartialAnswersHelp": "አቅራቢ በሚተላለፍ የውይይት መልስ መካከል ካልተሳካ፣ መልሱ በስህተት ፋንታ እስካሁን በደረሰው ጽሑፍ ያበቃል። ለ/v1/chat/completions ብቻ።",
+    "updateNowSlow": "ከወትሮው በላይ እየቆየ ነው። ሲጨርስ ገጹ እንደገና ይጫናል።"
   },
   "models": {
     "title": "ሞዴሎች",
@@ -307,9 +312,31 @@
     "bulkToggle": "Enable or disable every shown model",
     "enableAll": "Enable all",
     "disableAll": "Disable all",
-    "enableAllHint": "Turn on every model shown, then Save",
-    "disableAllHint": "Turn off every model shown, then Save",
-    "enabledOfShown": "{enabled} of {shown} shown models are in the chain"
+    "enableAllHint": "Turn on every model shown",
+    "disableAllHint": "Turn off every model shown",
+    "enabledOfShown": "{enabled} of {shown} shown models are in the chain",
+    "bulkConfirmEnable": "Enable {count} models shown?",
+    "bulkConfirmDisable": "Disable {count} models shown?",
+    "bulkConfirmScope": "Only the models shown in the list change. All other models stay as they are.",
+    "bulkEnabledDone": "Enabled {count} models.",
+    "bulkDisabledDone": "Disabled {count} models.",
+    "egressHeading": "የአውታረ መረብ መንገድ",
+    "egressInherit": "ነባሪውን ተጠቀም",
+    "egressDirect": "ቀጥታ ግንኙነት",
+    "egressProxy": "በፕሮክሲ በኩል",
+    "egressProxyUrl": "የፕሮክሲ ወይም VPN አድራሻ",
+    "egressGlobalProxy": "ዓለም አቀፍ ፕሮክሲ",
+    "egressViaProxy": "በፕሮክሲ {host} በኩል",
+    "egressInheritNow": "የቁልፉን፣ የአቅራቢውን እና ዓለም አቀፍ ቅንብሮችን ይጠቀማል። አሁን: {route}።",
+    "egressProxyEmpty": "ባዶ ከሆነ ዓለም አቀፉን የፕሮክሲ አድራሻ ይጠቀማል።",
+    "egressHint": "ይህን መንገድ የሚጠቀመው የዚህ አቅራቢ ሞዴል ብቻ ነው። የጤና ፍተሻዎች እና ድጋሚ ሙከራዎችም ይጠቀሙበታል።",
+    "egressTest": "መንገዱን ሞክር",
+    "egressTestOk": "አቅራቢውን በ{ms} ms ደረሰ",
+    "egressTestFail": "አቅራቢውን መድረስ አልተቻለም: {reason}",
+    "egressBadgeProxy": "ፕሮክሲ",
+    "egressAccordion": "የፕሮክሲ ቅንብሮች",
+    "egressInheritShort": "ነባሪ ({route})",
+    "aliasMergeLoadFailed": "የተቀመጡትን ተለዋጭ ስሞች መጫን አልተቻለም። ለማስተካከል እንደገና ይጫኑ።"
   },
   "strategies": {
     "explore": "ያልተለኩ ሞዴሎችን ያስሱ",
@@ -320,7 +347,7 @@
     "keySelectionRoundRobin": "ተራ በተራ",
     "keySelectionHint": "ከአንድ አቅራቢ በርካታ ቁልፎች መካከል እንዴት እንደሚመረጥ። ራስ-ሰር አሁን ያለውን ተራ ይጠብቃል፤ ትንሹ የቀረው ቁልፎቹን በተስተዋለው ኮታ ደርድሮ ብዙ የቀረውን ቁልፍ አስቀድሞ ይሞክራል። ተራ በተራ ቁልፎቹን በየተራ ይጠቀማል፤ ለእያንዳንዱ አንድ ጥያቄ።",
     "cooldownCeiling": "ረጅሙ አውቶማቲክ ማቀዝቀዣ",
-    "cooldownCeilingHint": "የራውተሩ የራሱ ግምቶች የሚወድቅን የቁልፍ እና ሞዴል ጥንድ ለምን ያህል ጊዜ ማግለል እንደሚችሉ ይገድባል። መሰላሉ በተለምዶ 2 ደቂቃ፣ 10 ደቂቃ፣ 1 ሰዓት፣ 24 ሰዓት ይወጣል፣ የክሬዲት ወይም የደረጃ ስህተቶች ደግሞ ለአንድ ቀን ያገልላሉ። አቅራቢው የገለጻቸው የድጋሚ ሙከራ ጊዜያት በፍጹም አይቀነሱም።",
+    "cooldownCeilingHint": "በፍጥነት ገደብ ማቆያዎች ላይ ብቻ ይሠራል። የራውተሩ የራሱ ግምቶች የሚወድቅን የቁልፍ እና ሞዴል ጥንድ ለምን ያህል ጊዜ ማግለል እንደሚችሉ ይገድባል። መሰላሉ በተለምዶ 2 ደቂቃ፣ 10 ደቂቃ፣ 1 ሰዓት፣ 24 ሰዓት ይወጣል፣ የክሬዲት ወይም የደረጃ ስህተቶች ደግሞ ለአንድ ቀን ያገልላሉ። አቅራቢው የገለጻቸው የድጋሚ ሙከራ ጊዜያት በፍጹም አይቀነሱም።",
     "cooldownCeilingDefault": "ነባሪ (እስከ 24 ሰዓት)",
     "cooldownCeiling10m": "10 ደቂቃ",
     "cooldownCeiling1h": "1 ሰዓት",
@@ -770,7 +797,13 @@
     "groupHandleCopyFailed": "Couldn't copy to the clipboard",
     "capUsagePercent": "{used} of {cap} ({pct}%)",
     "capWarning80": "Over 80% of this cap — the server logs a budget alert at this point.",
-    "capExhaustedWarning": "Cap reached — new requests are rejected until the monthly reset."
+    "capExhaustedWarning": "Cap reached — new requests are rejected until the monthly reset.",
+    "modelRoutes": "የራሳቸው መንገድ ያላቸው ሞዴሎች",
+    "modelRoutesHint": "እነዚህ ሞዴሎች ከላይ ያሉትን ቅንብሮች አይጠቀሙም። በሞዴሉ ገጽ ላይ ይቀይሩት።",
+    "modelRoutesReset": "ዳግም አስጀምር",
+    "modelRoutesResetAll": "ሁሉንም ዳግም አስጀምር",
+    "proxyInherited": "ከ{source} ጥቅም ላይ ነው። ለማቆየት መስኩን ባዶ ይተዉት።",
+    "proxyFromEnvLocked": "{source} በሰርቨሩ ላይ ተዘጋጅቷል፤ ከዚህ መስክ ቅድሚያ ያገኛል።"
   },
   "backups": {
     "title": "Backups",
@@ -895,7 +928,47 @@
     "sortHint": "መደርደሩ የሚሠራው በተጫኑት {count} ረድፎች ላይ ብቻ ነው",
     "cacheHitRate": "የመሸጎጫ ግኝት መጠን",
     "cacheSavedTokens": "{tokens} ቶከን ተቆጥቧል",
-    "cacheHitRateHint": "አገልጋዩ ከተጀመረ ወዲህ {hits} ግኝት እና {misses} ስህተት · {requests} የአቅራቢ ጥሪዎች ተስወግደዋል"
+    "cacheHitRateHint": "አገልጋዩ ከተጀመረ ወዲህ {hits} ግኝት እና {misses} ስህተት · {requests} የአቅራቢ ጥሪዎች ተስወግደዋል",
+    "wrapped": {
+      "button": "2026 Wrapped",
+      "new": "አዲስ",
+      "title": "FreeLLMAPI Wrapped",
+      "retry": "እንደገና ሞክር",
+      "error": "የWrapped ማጠቃለያን መጫን አልተቻለም።",
+      "emptyTitle": "እስካሁን ምንም እንቅስቃሴ የለም",
+      "video": {
+        "heading": "የ{year} Wrapped ዎን ይሥሩ",
+        "intro": "የዓመትዎ አጭር ቪዲዮ እና ፎቶዎች፣ ከሙዚቃ ጋር። አገልጋያችን ይሠራዋል እና በfreellmapi.co ላይ የግል ሊንክ ይሰጥዎታል። ጥቂት ደቂቃዎች ይወስዳል።",
+        "sendTotals": "የጥያቄዎች እና የቶክኖች ድምር",
+        "sendDaily": "በቀን ጥያቄዎች",
+        "sendTop": "ምርጥ 5 ሞዴሎች እና አቅራቢዎች",
+        "sendTried": "ስንት ሞዴሎችን እንደሞከሩ",
+        "notPrompts": "ምንም ጥያቄ ጽሑፍ ወይም ምላሽ የለም",
+        "notEndpoints": "ምንም የራስዎ endpoint URL ወይም የሞዴል ስም የለም",
+        "period": "ከ{from} እስከ {to} · {requests} ጥያቄዎች",
+        "make": "የእኔን Wrapped ሥራ",
+        "sending": "በመላክ ላይ…",
+        "sampleLabel": "በፈጠራ ቁጥሮች የተሠራ የWrapped ናሙና ቪዲዮ",
+        "empty": "የWrapped ቪዲዮዎን ለመሥራት በዚህ ዓመት ጥቂት ጥያቄዎችን ይላኩ።",
+        "queueTitle": "ወረፋ ላይ ነዎት",
+        "readyTitle": "የእርስዎ Wrapped ዝግጁ ነው",
+        "queued": "በወረፋ #{position}። ወደ {minutes} ደቂቃ ገደማ።",
+        "rendering": "ስላይዶችዎ አሁን እየተሠሩ ነው። ወደ {minutes} ደቂቃ ገደማ።",
+        "ready": "ለማየት፣ ቪዲዮውን ለማውረድ እና ፎቶዎቹን ለማስቀመጥ ይክፈቱት።",
+        "failed": "በእኛ በኩል ችግር ተፈጥሯል። እንደገና ይሞክሩ።",
+        "checking": "ሁኔታውን በመፈተሽ ላይ።",
+        "copy": "ሊንክ ቅዳ",
+        "shareNote": "ይህ የሚጋራው ሊንክ ነው። ያለው ማንኛውም ሰው ማየት ይችላል። በ{date} ጊዜው ያበቃል።",
+        "shareNoteNoDate": "ይህ የሚጋራው ሊንክ ነው። ያለው ማንኛውም ሰው ማየት ይችላል።",
+        "open": "የእኔን Wrapped ክፈት",
+        "again": "ድጋሚ ሞክር",
+        "errorLimit": "ዛሬ በርካታ Wrapped ሠርተዋል። ነገ እንደገና ይሞክሩ።",
+        "errorBusy": "አሁን ብዙ ሰዎች Wrapped እየሠሩ ነው። ከጥቂት ደቂቃዎች በኋላ እንደገና ይሞክሩ።",
+        "errorSend": "የWrapped አገልግሎትን ማግኘት አልተቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።"
+      }
+    },
+    "loadFailedTitle": "ትንታኔዎቹን መጫን አልተቻለም",
+    "loadFailedDescription": "ሰርቨሩ አልመለሰም። ውሂብዎ ደህንነቱ የተጠበቀ ነው።"
   },
   "logs": {
     "title": "መዝገቦች",
@@ -969,6 +1042,7 @@
     "reasoningHigh": "ከፍተኛ",
     "thinkingBudget": "የማሰቢያ በጀት",
     "errorTitle": "ጥያቄ አልተሳካም",
+    "saveFailed": "ይህን ውይይት ማስቀመጥ አልተቻለም።",
     "attach": "ፋይሎችን ያያይዙ",
     "addMenu": "Add files and tools",
     "attachTooMany": "በአንድ መልእክት እስከ {count} ፋይሎች ማያያዝ ይችላሉ።",
@@ -1069,7 +1143,10 @@
     "searchPlaceholder": "Search models…",
     "providerFilterLabel": "Filter by provider",
     "providerAll": "All providers",
-    "noMatch": "No models match your search."
+    "noMatch": "No models match your search.",
+    "unavailableTitle": "አሁን አይገኙም",
+    "unavailableHint": "ጠፍተዋል፣ ቁልፍ የላቸውም፣ ወይም የተዋሃደ ሞዴል አካል ናቸው። Fusion ይዘላቸዋል።",
+    "removeMember": "አስወግድ"
   },
   "premium": {
     "title": "ከፍተኛ",
@@ -1338,7 +1415,20 @@
     "strategyBalanced": "Balanced",
     "strategySmartest": "Smartest",
     "strategyFastest": "Fastest",
-    "strategyReliable": "Most reliable"
+    "strategyReliable": "Most reliable",
+    "rules": "የቁልፍ ቃል ደንቦች",
+    "rulesHint": "የካታሎግ ሞዴሎችን በስም ወደዚህ ሰንሰለት ያክሉ",
+    "rulesInclude": "ስማቸው የሚከተለውን የያዘ ሞዴሎችን ያክሉ",
+    "rulesIncludePlaceholder": "coder, devstral",
+    "rulesExclude": "ስማቸው የሚከተለውን የያዘ ካልሆነ በስተቀር",
+    "rulesExcludePlaceholder": "mini",
+    "rulesMatches": "አሁን የሚዛመዱ: {count}",
+    "rulesMore": "+{count} ተጨማሪ",
+    "rulesNone": "ከእነዚህ ቃላት ጋር የሚዛመድ የካታሎግ ሞዴል የለም።",
+    "rulesNote": "ካታሎጉ ሲዘመን አዲስ የሚዛመዱ ሞዴሎች ወደዚህ ሰንሰለት ይገባሉ። ያስወገዱት ሞዴል ተመልሶ አይገባም።",
+    "rulesSaved": "ያክላል: {words}",
+    "rulesSavedHint": "ስማቸው እነዚህን ቃላት የያዘ የካታሎግ ሞዴሎች በራስ-ሰር ወደዚህ ሰንሰለት ይገባሉ።",
+    "rulesFailed": "የቁልፍ ቃል ደንቦቹን ማስቀመጥ አልተቻለም።"
   },
   "updates": {
     "versionAvailable": "ስሪት {version} ይገኛል",
@@ -1348,7 +1438,10 @@
     "offline": "የበይነመረብ ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።",
     "storeTitle": "ዝማኔዎች ከ Microsoft Store ይመጣሉ",
     "storeDetail": "የማዋቀሪያውን .exe አይጠቀሙ። የተለየ ውሂብ ያለው ሁለተኛ መተግበሪያ ይጭናል።",
-    "openStore": "Store ክፈት"
+    "openStore": "Store ክፈት",
+    "checksOffTitle": "የዝማኔ ፍተሻ ጠፍቷል",
+    "checksOffDetail": "ሰርቨሩ FREELLMAPI_UPDATE_CHECK=off አድርጓል።",
+    "checksOffSwitch": "በሰርቨሩ ቅንብር ጠፍቷል።"
   },
   "search": {
     "tab": "Search",

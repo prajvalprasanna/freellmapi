@@ -3,6 +3,7 @@
  * It integrates named profiles dynamically into the fallback routing logic and aggregates
  * monthly token consumption and rate limits (RPM/RPD/TPM/TPD) across configured models.
  */
+import { getModelEgress, presentModelEgress } from '../services/model-egress.js';
 import { Router } from 'express';
 import type { Request, Response } from 'express';
 import { z } from 'zod';
@@ -59,7 +60,9 @@ fallbackRouter.delete('/penalty-inspector', (_req: Request, res: Response) => {
 });
 
 const routingSchema = z.object({
-  strategy: z.enum(['priority', 'balanced', 'smartest', 'fastest', 'reliable', 'custom', 'decision']),
+  // Optional (#2400): a PUT changes only the fields it carries, so a body with
+  // just `cooldownCeilingMs` must not need the strategy too.
+  strategy: z.enum(['priority', 'balanced', 'smartest', 'fastest', 'reliable', 'custom', 'decision']).optional(),
   // Only meaningful with strategy 'custom': the user's weight vector. Any
   // non-negative vector is accepted; setCustomWeights renormalizes to sum 1.
   weights: z.object({
@@ -80,8 +83,9 @@ const routingSchema = z.object({
   // `strategy`, which ranks MODELS — the two are set from the same form, so
   // they round-trip through the same request.
   keySelectionStrategy: z.enum(['auto', 'least-remaining', 'round-robin']).optional(),
-  // Ceiling on automatic cooldowns (#952): 1 min .. 24 h in ms, null = no cap
-  // (the escalation ladder keeps its 24h top step and 402/403 bench a day).
+  // Ceiling on automatic rate-limit cooldowns (#952): 1 min .. 24 h in ms,
+  // null = no cap (the escalation ladder keeps its 24h top step). 402/403
+  // benches last a day either way (#2400).
   cooldownCeilingMs: z.number().int()
     .min(MIN_COOLDOWN_CEILING_MS, { message: `cooldownCeilingMs must be at least ${MIN_COOLDOWN_CEILING_MS} (1 minute)` })
     .max(MAX_COOLDOWN_CEILING_MS, { message: `cooldownCeilingMs must be at most ${MAX_COOLDOWN_CEILING_MS} (24 hours)` })
@@ -112,7 +116,9 @@ fallbackRouter.put('/routing', (req: Request, res: Response) => {
       return;
     }
   }
-  setRoutingStrategy(parsed.data.strategy as RoutingStrategy);
+  if (parsed.data.strategy !== undefined) {
+    setRoutingStrategy(parsed.data.strategy as RoutingStrategy);
+  }
   if (parsed.data.exploreEnabled !== undefined) {
     setExploreEnabled(parsed.data.exploreEnabled);
   }
@@ -357,6 +363,8 @@ fallbackRouter.get('/', (req: Request, res: Response) => {
       retiredUpstream: r.tombstone_source === 'upstream_eol',
       retiredReason: r.tombstone_source === 'upstream_eol' ? (r.tombstone_reason ?? null) : null,
       keyCount: rowKeyCount,
+      // This model's own network route (#1947), password masked; null = inherit.
+      egress: presentModelEgress(getModelEgress(db, r.model_db_id)),
     };
   }));
 });

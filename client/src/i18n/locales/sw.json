@@ -69,7 +69,9 @@
     "oidcErrorNotAllowed": "Your account is not permitted to sign in to this dashboard.",
     "oidcErrorUnverifiedEmail": "Your identity provider must verify your email address before signing in.",
     "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
-    "oidcErrorFailed": "Single sign-on failed. Please try again."
+    "oidcErrorFailed": "Single sign-on failed. Please try again.",
+    "serverUnreachableNotice": "Haiwezi kufikia seva. Kazi yako kwenye ukurasa huu imehifadhiwa.",
+    "reauthProxyTitle": "Weka nenosiri lako ili kubadilisha proksi"
   },
   "common": {
     "save": "Hifadhi",
@@ -101,6 +103,7 @@
     "success": "Mafanikio",
     "failures": "Kushindwa",
     "dismiss": "Ondoa",
+    "undo": "Undo",
     "status": "Hali"
   },
   "settings": {
@@ -180,14 +183,16 @@
     "updateNow": "Sasisha sasa",
     "updatingContainer": "Inavuta picha mpya na kuanza upya. Ukurasa huu utapakia upya FreeLLMAPI itakaporudi.",
     "updateNowFailed": "Kisasishaji hakikukubali ombi. Hakikisha kontena la watchtower linafanya kazi.",
-    "updateNowTimeout": "FreeLLMAPI haijaanza upya baada ya dakika 5. Angalia kumbukumbu za kontena la watchtower.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
     "injectSystemDateOff": "Off",
     "injectSystemDateWebSearch": "Web search",
     "injectSystemDateAlways": "Always",
     "readyOnlyModels": "Onyesha tu miundo inayoweza kufanya kazi sasa",
-    "readyOnlyModelsHelp": "Programu zinazopakia orodha ya miundo, kama Open WebUI, zitaona tu miundo inayoweza kupokea ombi sasa hivi. Muundo utaonekana tena mara tu utakapoweza. Programu bado inaweza kuomba orodha kamili."
+    "readyOnlyModelsHelp": "Programu zinazopakia orodha ya miundo, kama Open WebUI, zitaona tu miundo inayoweza kupokea ombi sasa hivi. Muundo utaonekana tena mara tu utakapoweza. Programu bado inaweza kuomba orodha kamili.",
+    "keepPartialAnswers": "Hifadhi majibu nusu",
+    "keepPartialAnswersHelp": "Mtoa huduma akishindwa wakati jibu la gumzo linatiririshwa, jibu linaishia kwa maandishi yaliyofika badala ya hitilafu. Kwa /v1/chat/completions pekee.",
+    "updateNowSlow": "Inachukua muda zaidi kuliko kawaida. Ukurasa utapakia upya ikikamilika."
   },
   "models": {
     "title": "Mifano",
@@ -307,9 +312,31 @@
     "bulkToggle": "Enable or disable every shown model",
     "enableAll": "Enable all",
     "disableAll": "Disable all",
-    "enableAllHint": "Turn on every model shown, then Save",
-    "disableAllHint": "Turn off every model shown, then Save",
-    "enabledOfShown": "{enabled} of {shown} shown models are in the chain"
+    "enableAllHint": "Turn on every model shown",
+    "disableAllHint": "Turn off every model shown",
+    "enabledOfShown": "{enabled} of {shown} shown models are in the chain",
+    "bulkConfirmEnable": "Enable {count} models shown?",
+    "bulkConfirmDisable": "Disable {count} models shown?",
+    "bulkConfirmScope": "Only the models shown in the list change. All other models stay as they are.",
+    "bulkEnabledDone": "Enabled {count} models.",
+    "bulkDisabledDone": "Disabled {count} models.",
+    "egressHeading": "Njia ya mtandao",
+    "egressInherit": "Rithi",
+    "egressDirect": "Muunganisho wa moja kwa moja",
+    "egressProxy": "Kupitia seva mbadala",
+    "egressProxyUrl": "Anwani ya seva mbadala au VPN",
+    "egressGlobalProxy": "seva mbadala ya jumla",
+    "egressViaProxy": "Kupitia seva mbadala {host}",
+    "egressInheritNow": "Inatumia mipangilio ya ufunguo, mtoaji na ya jumla. Sasa: {route}.",
+    "egressProxyEmpty": "Ikiwa tupu, anwani ya seva mbadala ya jumla inatumika.",
+    "egressHint": "Ni modeli ya mtoaji huyu pekee inayotumia njia hii. Ukaguzi wa hali na majaribio upya pia huitumia.",
+    "egressTest": "Jaribu njia",
+    "egressTestOk": "Mtoaji amefikiwa kwa {ms} ms",
+    "egressTestFail": "Imeshindwa kumfikia mtoaji: {reason}",
+    "egressBadgeProxy": "Wakala",
+    "egressAccordion": "Mipangilio ya seva mbadala",
+    "egressInheritShort": "Rithi ({route})",
+    "aliasMergeLoadFailed": "Imeshindwa kupakia majina mbadala yaliyohifadhiwa. Pakia upya ili kuyahariri."
   },
   "strategies": {
     "explore": "Chunguza mifano isiyopimwa",
@@ -320,7 +347,7 @@
     "keySelectionRoundRobin": "Kwa zamu",
     "keySelectionHint": "Jinsi ya kuchagua kati ya funguo kadhaa za mtoa huduma mmoja. Otomatiki huhifadhi mzunguko wa sasa; Iliyobaki kidogo zaidi hupanga funguo kwa kiasi kilichoonekana na hujaribu kwanza ile yenye kiasi kikubwa zaidi kilichobaki. Kwa zamu hutumia funguo moja baada ya nyingine, ombi moja kwa kila ufunguo.",
     "cooldownCeiling": "Kipindi kirefu zaidi cha kupoa kiotomatiki",
-    "cooldownCeilingHint": "Huweka kikomo cha muda ambao makisio ya kipanga njia chenyewe yanaweza kuweka kando jozi ya ufunguo na modeli inayoshindwa. Ngazi kwa kawaida hupanda dakika 2, dakika 10, saa 1, saa 24, na makosa ya salio au daraja huweka kando kwa siku moja. Muda wa kujaribu tena uliotajwa na mtoa huduma haufupishwi kamwe.",
+    "cooldownCeilingHint": "Inatumika tu kwa mapumziko ya kikomo cha kasi. Huweka kikomo cha muda ambao makisio ya kipanga njia chenyewe yanaweza kuweka kando jozi ya ufunguo na modeli inayoshindwa. Ngazi kwa kawaida hupanda dakika 2, dakika 10, saa 1, saa 24, na makosa ya salio au daraja huweka kando kwa siku moja. Muda wa kujaribu tena uliotajwa na mtoa huduma haufupishwi kamwe.",
     "cooldownCeilingDefault": "Chaguo-msingi (hadi saa 24)",
     "cooldownCeiling10m": "Dakika 10",
     "cooldownCeiling1h": "Saa 1",
@@ -770,7 +797,13 @@
     "groupHandleCopyFailed": "Couldn't copy to the clipboard",
     "capUsagePercent": "{used} of {cap} ({pct}%)",
     "capWarning80": "Over 80% of this cap — the server logs a budget alert at this point.",
-    "capExhaustedWarning": "Cap reached — new requests are rejected until the monthly reset."
+    "capExhaustedWarning": "Cap reached — new requests are rejected until the monthly reset.",
+    "modelRoutes": "Modeli zenye njia yao",
+    "modelRoutesHint": "Modeli hizi hupuuza mipangilio iliyo juu. Ibadilishe kwenye ukurasa wa modeli.",
+    "modelRoutesReset": "Weka upya",
+    "modelRoutesResetAll": "Weka upya zote",
+    "proxyInherited": "Inatumika kutoka {source}. Acha sehemu tupu ili kuiweka.",
+    "proxyFromEnvLocked": "{source} imewekwa kwenye seva na inashinda sehemu hii."
   },
   "backups": {
     "title": "Backups",
@@ -895,7 +928,47 @@
     "sortHint": "Upangaji unatumika kwa safu {count} zilizopakiwa",
     "cacheHitRate": "Kiwango cha mafanikio ya akiba",
     "cacheSavedTokens": "Tokeni {tokens} zimehifadhiwa",
-    "cacheHitRateHint": "Mafanikio {hits} dhidi ya makosa {misses} tangu seva ianze · miito {requests} kwa mtoa huduma imeepukwa"
+    "cacheHitRateHint": "Mafanikio {hits} dhidi ya makosa {misses} tangu seva ianze · miito {requests} kwa mtoa huduma imeepukwa",
+    "wrapped": {
+      "button": "Wrapped 2026",
+      "new": "MPYA",
+      "title": "FreeLLMAPI Wrapped",
+      "retry": "Jaribu tena",
+      "error": "Imeshindwa kupakia muhtasari wa Wrapped.",
+      "emptyTitle": "Bado hakuna shughuli",
+      "video": {
+        "heading": "Tengeneza Wrapped yako ya {year}",
+        "intro": "Video fupi na picha za mwaka wako, pamoja na muziki. Seva yetu huitengeneza na kukupa kiungo cha faragha kwenye freellmapi.co. Inachukua dakika chache.",
+        "sendTotals": "Jumla ya maombi na tokeni",
+        "sendDaily": "Maombi kwa siku",
+        "sendTop": "Modeli na watoa huduma 5 bora",
+        "sendTried": "Idadi ya modeli ulizojaribu",
+        "notPrompts": "Hakuna maagizo wala majibu",
+        "notEndpoints": "Hakuna URL za endpoint maalum wala majina ya modeli",
+        "period": "{from} hadi {to} · maombi {requests}",
+        "make": "Tengeneza Wrapped yangu",
+        "sending": "Inatuma…",
+        "sampleLabel": "Video ya mfano ya Wrapped yenye namba za kubuni",
+        "empty": "Tuma maombi kadhaa mwaka huu ili kutengeneza video yako ya Wrapped.",
+        "queueTitle": "Uko kwenye foleni",
+        "readyTitle": "Wrapped yako iko tayari",
+        "queued": "Nambari {position} kwenye foleni. Takriban dakika {minutes}.",
+        "rendering": "Tunachora slaidi zako sasa. Takriban dakika {minutes}.",
+        "ready": "Ifungue ili kutazama, kupakua video na kuhifadhi picha.",
+        "failed": "Kuna hitilafu upande wetu. Jaribu tena.",
+        "checking": "Inakagua hali.",
+        "copy": "Nakili kiungo",
+        "shareNote": "Hiki ndicho kiungo cha kushiriki. Yeyote aliye nacho anaweza kutazama. Kinaisha muda tarehe {date}.",
+        "shareNoteNoDate": "Hiki ndicho kiungo cha kushiriki. Yeyote aliye nacho anaweza kutazama.",
+        "open": "Fungua Wrapped yangu",
+        "again": "Jaribu tena",
+        "errorLimit": "Umetengeneza Wrapped kadhaa leo. Jaribu tena kesho.",
+        "errorBusy": "Watu wengi wanatengeneza Wrapped zao sasa. Jaribu tena baada ya dakika chache.",
+        "errorSend": "Imeshindwa kufikia huduma ya Wrapped. Angalia muunganisho wako na ujaribu tena."
+      }
+    },
+    "loadFailedTitle": "Imeshindwa kupakia takwimu",
+    "loadFailedDescription": "Seva haikujibu. Data yako iko salama."
   },
   "logs": {
     "title": "Kumbukumbu",
@@ -969,6 +1042,7 @@
     "reasoningHigh": "Juu",
     "thinkingBudget": "Bajeti ya kufikiri",
     "errorTitle": "Ombi halijafaulu",
+    "saveFailed": "Imeshindwa kuhifadhi mazungumzo haya.",
     "attach": "Ambatisha faili",
     "addMenu": "Add files and tools",
     "attachTooMany": "Unaweza kuambatisha hadi faili {count} kwa kila ujumbe.",
@@ -1069,7 +1143,10 @@
     "searchPlaceholder": "Search models…",
     "providerFilterLabel": "Filter by provider",
     "providerAll": "All providers",
-    "noMatch": "No models match your search."
+    "noMatch": "No models match your search.",
+    "unavailableTitle": "Hazipatikani sasa",
+    "unavailableHint": "Zimezimwa, hazina ufunguo, au ni sehemu ya modeli iliyounganishwa. Fusion inaziruka.",
+    "removeMember": "Ondoa"
   },
   "premium": {
     "title": "Premium",
@@ -1338,7 +1415,20 @@
     "strategyBalanced": "Balanced",
     "strategySmartest": "Smartest",
     "strategyFastest": "Fastest",
-    "strategyReliable": "Most reliable"
+    "strategyReliable": "Most reliable",
+    "rules": "Kanuni za maneno muhimu",
+    "rulesHint": "Ongeza miundo ya katalogi kwenye mnyororo huu kwa jina",
+    "rulesInclude": "Ongeza miundo ambayo jina lake lina",
+    "rulesIncludePlaceholder": "coder, devstral",
+    "rulesExclude": "Isipokuwa majina yenye",
+    "rulesExcludePlaceholder": "mini",
+    "rulesMatches": "Zinazolingana sasa: {count}",
+    "rulesMore": "+{count} zaidi",
+    "rulesNone": "Hakuna muundo wa katalogi unaolingana na maneno haya.",
+    "rulesNote": "Miundo mipya inayolingana huingia kwenye mnyororo huu katalogi inaposasishwa. Muundo unaoondoa hubaki nje.",
+    "rulesSaved": "Inaongeza: {words}",
+    "rulesSavedHint": "Miundo ya katalogi yenye maneno haya kwenye jina huingia kwenye mnyororo huu yenyewe.",
+    "rulesFailed": "Imeshindwa kuhifadhi kanuni za maneno muhimu."
   },
   "updates": {
     "versionAvailable": "Toleo {version} linapatikana",
@@ -1348,7 +1438,10 @@
     "offline": "Kagua muunganisho wako wa intaneti kisha ujaribu tena.",
     "storeTitle": "Masasisho yanatoka Microsoft Store",
     "storeDetail": "Usitumie setup .exe. Inasakinisha programu ya pili yenye data tofauti.",
-    "openStore": "Fungua Store"
+    "openStore": "Fungua Store",
+    "checksOffTitle": "Ukaguzi wa masasisho umezimwa",
+    "checksOffDetail": "Seva imeweka FREELLMAPI_UPDATE_CHECK=off.",
+    "checksOffSwitch": "Imezimwa na mpangilio wa seva."
   },
   "search": {
     "tab": "Search",

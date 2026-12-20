@@ -110,8 +110,11 @@ export type Platform =
   | 'varosity'
   // Native TTS and transcription; one shared renewable monthly credit grant.
   | 'speechflow'
+  | 'cloudinary'
+  | 'nyckel'
   | 'sttai'
   | 'meldport'
+  | '60db'
   | 'rime'
   // Native speech: shared monthly credits, non-commercial Free output.
   | 'typecast'
@@ -120,10 +123,13 @@ export type Platform =
   | 'silvr'
   // Local personal BYOK TTS; shared monthly characters, watermarked Free audio.
   | 'freetts'
+  | 'replicavox'
   // Research API; chat and embeddings share a daily quota. Requests are logged.
   | 'freeinference'
   | 'meganova'
   | 'voidai'
+  | 'munito'
+  | 'kado'
   // Personal BYOK client; shared monthly account allowance, Telegram verification.
   | 'freemodel'
   // Hosted gateways; model rows are delivered by the signed catalog only.

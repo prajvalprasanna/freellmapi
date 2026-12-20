@@ -642,6 +642,24 @@ export function isContextTooLargeError(err: any): boolean {
     || msg.includes('api error 413');
 }
 
+// A size rejection of the HTTP BODY in bytes, not of the prompt in tokens
+// (#2489): a relay's "Request body exceeds 512KB", a gateway's "413 Request
+// Entity Too Large". The model behind it never read the body, so the rejection
+// says nothing about the model's context window; it is a cap of the ENTRANCE
+// (that provider or relay), which refuses the same bytes for every model behind
+// it. Any mention of tokens or a context window means the provider measured the
+// prompt, and the rejection keeps the context-too-large handling it had.
+const BYTE_SIZE_AMOUNT = /\b\d[\d,.]*\s*(?:bytes?|[kmg]i?b)\b/i;
+const BODY_SIZE_WORDING = /request body|body (?:size|exceeds)|payload|request entity|content too large/i;
+export function isBodySizeLimitMessage(message: unknown): boolean {
+  const msg = typeof message === 'string' ? message : '';
+  if (/token|context/i.test(msg)) return false;
+  return BYTE_SIZE_AMOUNT.test(msg) || BODY_SIZE_WORDING.test(msg);
+}
+export function isBodySizeLimitError(err: any): boolean {
+  return isContextTooLargeError(err) && isBodySizeLimitMessage(err?.message);
+}
+
 // A 402 Payment Required / out-of-credits error. Distinct from a transient 429:
 // it won't recover on the next window, so the caller benches the model+key with
 // PAYMENT_REQUIRED_COOLDOWN_MS (a full day) rather than the 90s transient cooldown.
@@ -742,12 +760,41 @@ export function isModelNotFoundError(err: any): boolean {
 // /models probe still passes, so the health checker never demotes the key.
 // Status-gated to 403 (or a status-less message that names one) so provider
 // wording alone can never condemn a healthy key.
+//
+// #2350: the same verdict comes in other words. Google answers a banned AI
+// Studio key with 403 "Permission denied: Consumer 'api_key:...' has been
+// suspended." (CONSUMER_SUSPENDED), relays say "Your API key has been
+// suspended" or "Your organization has been disabled", and Groq answers a
+// restricted organization with a 400 "Organization has been restricted". Read
+// as a model-tier 403 (or a request-shape 400), each request walked the dead
+// key across the platform's models one hop at a time, and counted every hop
+// against the MODEL. A 400 only counts with the strong past-tense verdict
+// ("has been suspended/restricted/..."), so the wording of an ordinary
+// payload rejection can never condemn a key.
+const SUSPENDED_SUBJECT = String.raw`(?:plan|account|subscription|organi[sz]ation|org|(?:api[ _-]?)?key|consumer(?:\s+['"\x60][^'"\x60\s]{1,200}['"\x60])?)`;
+const SUSPENDED_ANY = new RegExp(
+  String.raw`\b${SUSPENDED_SUBJECT}\s+(?:is|has\s+been|was)\s+(?:temporarily\s+|permanently\s+)?(?:disabled|suspended|banned|deactivated)\b` +
+  String.raw`|\bapi[ _-]?key\s+(?:suspended|banned|deactivated)\b`,
+);
+const SUSPENDED_STRONG = new RegExp(
+  String.raw`\b${SUSPENDED_SUBJECT}\s+has\s+been\s+(?:temporarily\s+|permanently\s+)?(?:disabled|suspended|banned|deactivated|restricted|terminated)\b`,
+);
+const SUSPENDED_CODES = /\b(?:consumer_suspended|organization_restricted|account_deactivated|account_suspended)\b/;
+
 export function isAccountSuspendedError(err: any): boolean {
-  const status = typeof err?.status === 'number' ? err.status : 0;
-  const msg = (err?.message ?? '').toLowerCase();
-  if (status !== 403 && !(status === 0 && msg.includes('403'))) return false;
-  return /\b(plan|account|subscription) (is|has been|was) (temporarily )?(disabled|suspended|banned|deactivated)\b/.test(msg)
-    || msg.includes('due to abuse');
+  let status = typeof err?.status === 'number' ? err.status : 0;
+  const msg = String(err?.message ?? '').toLowerCase();
+  if (status === 0) {
+    const stated = msg.match(STATED_STATUS);
+    if (stated) status = Number(stated[1] ?? stated[2]);
+    else if (msg.includes('403')) status = 403;
+  }
+  if (status === 403) {
+    return SUSPENDED_ANY.test(msg) || SUSPENDED_STRONG.test(msg) || SUSPENDED_CODES.test(msg)
+      || msg.includes('due to abuse');
+  }
+  if (status === 400) return SUSPENDED_STRONG.test(msg) || SUSPENDED_CODES.test(msg);
+  return false;
 }
 
 // #2271: failures that are evidence about the KEY or its ACCOUNT, never about
@@ -757,7 +804,22 @@ export function isAccountSuspendedError(err: any): boolean {
 // model's books (the model-level failure window and the scorer penalties).
 // A 403 that forbids the MODEL for this tier is not here: it is model evidence.
 export function isKeyScopedFailure(err: any): boolean {
-  return isPaymentRequiredError(err) || isAccountSuspendedError(err) || isKeyAuthError(err);
+  return isPaymentRequiredError(err) || isAccountSuspendedError(err) || isKeyAuthError(err) ||
+    isAccountScopedModelNotFound(err);
+}
+
+// #2466: Google still serves gemini-2.5-flash-lite to projects that used
+// Gemini 2.5 before, and answers every other project with 404 "This model
+// models/gemini-2.5-flash-lite is no longer available to new users" (its docs:
+// access "requires prior Gemini 2.5 model usage"). The model is not gone: this
+// key's ACCOUNT cannot use it. So the miss is the key's, never a retirement of
+// the model for the whole install (modelRetirementSignal), never a reason to
+// skip the model on sibling keys, and never evidence against the model; the
+// per-key model_not_found streak (#2402) benches the key on that model.
+const ACCOUNT_SCOPED_MODEL_ACCESS = /\bavailable (?:to|for) new (?:users|projects|accounts|customers)\b|\brequires prior\b.{0,80}?\busage\b/;
+
+export function isAccountScopedModelNotFound(err: any): boolean {
+  return isModelNotFoundError(err) && ACCOUNT_SCOPED_MODEL_ACCESS.test(String(err?.message ?? '').toLowerCase());
 }
 
 // A 403 Forbidden returned for a specific model behind an otherwise-valid key.
@@ -867,7 +929,11 @@ export function modelRetirementSignal(err: any): ModelRetirementConfidence | nul
   // body happens to mention a retirement (an advisory notice, a status-page
   // quote, a message about a DIFFERENT model) disabled a live model on one
   // response. Unmatched here means it falls through and teaches nothing.
-  if (gone || (isModelNotFoundError(err) && END_OF_LIFE_PHRASES.some(phrase => msg.includes(phrase)))) return 'definitive';
+  if (gone) return 'definitive';
+  // "No longer available to new users" (#2466): the model lives on for other
+  // accounts, so it is this key's failure, not a retirement.
+  if (isAccountScopedModelNotFound(err)) return null;
+  if (isModelNotFoundError(err) && END_OF_LIFE_PHRASES.some(phrase => msg.includes(phrase))) return 'definitive';
   if (!isModelNotFoundError(err)) return null;
   return MODEL_GONE_PHRASES.some(phrase => msg.includes(phrase)) ? 'probable' : null;
 }

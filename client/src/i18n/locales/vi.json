@@ -69,7 +69,9 @@
     "oidcErrorNotAllowed": "Tài khoản của bạn không được phép đăng nhập vào bảng điều khiển này.",
     "oidcErrorUnverifiedEmail": "Nhà cung cấp danh tính phải xác minh địa chỉ email của bạn trước khi đăng nhập.",
     "oidcErrorNoAccount": "Không có tài khoản khớp và tính năng tự động tạo tài khoản đang tắt.",
-    "oidcErrorFailed": "Đăng nhập một lần thất bại. Vui lòng thử lại."
+    "oidcErrorFailed": "Đăng nhập một lần thất bại. Vui lòng thử lại.",
+    "serverUnreachableNotice": "Không kết nối được máy chủ. Nội dung trên trang này vẫn được giữ.",
+    "reauthProxyTitle": "Nhập mật khẩu để thay đổi proxy"
   },
   "common": {
     "save": "Lưu",
@@ -101,6 +103,7 @@
     "success": "thành công",
     "failures": "Thất bại",
     "dismiss": "Loại bỏ",
+    "undo": "Hoàn tác",
     "status": "Trạng thái"
   },
   "settings": {
@@ -180,14 +183,16 @@
     "updateNow": "Cập nhật ngay",
     "updatingContainer": "Đang kéo image mới và khởi động lại. Trang này sẽ tải lại khi FreeLLMAPI hoạt động trở lại.",
     "updateNowFailed": "Trình cập nhật không chấp nhận yêu cầu. Hãy kiểm tra container watchtower đang chạy.",
-    "updateNowTimeout": "FreeLLMAPI chưa khởi động lại sau 5 phút. Hãy xem nhật ký của container watchtower.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
     "injectSystemDateOff": "Off",
     "injectSystemDateWebSearch": "Web search",
     "injectSystemDateAlways": "Always",
     "readyOnlyModels": "Chỉ liệt kê các mô hình chạy được ngay",
-    "readyOnlyModelsHelp": "Các ứng dụng tải danh sách mô hình, như Open WebUI, chỉ thấy những mô hình có thể nhận yêu cầu ngay lúc này. Mô hình sẽ hiện lại ngay khi có thể. Ứng dụng vẫn có thể yêu cầu danh sách đầy đủ."
+    "readyOnlyModelsHelp": "Các ứng dụng tải danh sách mô hình, như Open WebUI, chỉ thấy những mô hình có thể nhận yêu cầu ngay lúc này. Mô hình sẽ hiện lại ngay khi có thể. Ứng dụng vẫn có thể yêu cầu danh sách đầy đủ.",
+    "keepPartialAnswers": "Giữ câu trả lời dở dang",
+    "keepPartialAnswersHelp": "Nếu nhà cung cấp lỗi giữa chừng khi đang truyền câu trả lời chat, câu trả lời sẽ kết thúc bằng phần văn bản đã nhận thay vì báo lỗi. Chỉ cho /v1/chat/completions.",
+    "updateNowSlow": "Mất nhiều thời gian hơn bình thường. Trang sẽ tải lại khi xong."
   },
   "models": {
     "title": "Người mẫu",
@@ -307,9 +312,31 @@
     "bulkToggle": "Bật hoặc tắt mọi mô hình đang hiển thị",
     "enableAll": "Bật tất cả",
     "disableAll": "Tắt tất cả",
-    "enableAllHint": "Bật mọi mô hình đang hiển thị rồi lưu",
-    "disableAllHint": "Tắt mọi mô hình đang hiển thị rồi lưu",
-    "enabledOfShown": "{enabled} trong {shown} mô hình đang hiển thị nằm trong chuỗi"
+    "enableAllHint": "Bật mọi mô hình đang hiển thị",
+    "disableAllHint": "Tắt mọi mô hình đang hiển thị",
+    "enabledOfShown": "{enabled} trong {shown} mô hình đang hiển thị nằm trong chuỗi",
+    "bulkConfirmEnable": "Bật {count} mô hình đang hiển thị?",
+    "bulkConfirmDisable": "Tắt {count} mô hình đang hiển thị?",
+    "bulkConfirmScope": "Chỉ các mô hình trong danh sách thay đổi. Các mô hình khác giữ nguyên.",
+    "bulkEnabledDone": "Đã bật {count} mô hình.",
+    "bulkDisabledDone": "Đã tắt {count} mô hình.",
+    "egressHeading": "Tuyến mạng",
+    "egressInherit": "Kế thừa",
+    "egressDirect": "Kết nối trực tiếp",
+    "egressProxy": "Qua proxy",
+    "egressProxyUrl": "Địa chỉ proxy hoặc VPN",
+    "egressGlobalProxy": "proxy chung",
+    "egressViaProxy": "Qua proxy {host}",
+    "egressInheritNow": "Dùng cài đặt của khóa, nhà cung cấp và cài đặt chung. Hiện tại: {route}.",
+    "egressProxyEmpty": "Để trống sẽ dùng địa chỉ proxy chung.",
+    "egressHint": "Chỉ mô hình này của nhà cung cấp dùng tuyến này. Kiểm tra tình trạng và thử lại cũng dùng tuyến này.",
+    "egressTest": "Kiểm tra tuyến",
+    "egressTestOk": "Đã kết nối nhà cung cấp trong {ms} ms",
+    "egressTestFail": "Không thể kết nối nhà cung cấp: {reason}",
+    "egressBadgeProxy": "Proxy",
+    "egressAccordion": "Cài đặt proxy",
+    "egressInheritShort": "Kế thừa ({route})",
+    "aliasMergeLoadFailed": "Không tải được các bí danh đã lưu. Tải lại để chỉnh sửa."
   },
   "strategies": {
     "explore": "Khám phá các mô hình chưa được đo",
@@ -320,7 +347,7 @@
     "keySelectionRoundRobin": "Xoay vòng",
     "keySelectionHint": "Cách chọn giữa nhiều khóa của cùng một nhà cung cấp. Tự động giữ nguyên vòng xoay hiện tại; Còn lại ít nhất sắp xếp khóa theo hạn mức quan sát được và thử khóa còn nhiều nhất trước. Xoay vòng dùng lần lượt từng khóa, mỗi khóa một yêu cầu.",
     "cooldownCeiling": "Thời gian chờ tự động dài nhất",
-    "cooldownCeilingHint": "Giới hạn thời gian mà các phỏng đoán của bộ định tuyến được phép loại một cặp khóa và mô hình đang lỗi. Bậc thang thường tăng 2 phút, 10 phút, 1 giờ, 24 giờ, và lỗi hết tín dụng hoặc hạng loại trong một ngày. Thời gian thử lại do nhà cung cấp nêu không bao giờ bị rút ngắn.",
+    "cooldownCeilingHint": "Chỉ áp dụng cho thời gian chờ do giới hạn tốc độ. Giới hạn thời gian mà các phỏng đoán của bộ định tuyến được phép loại một cặp khóa và mô hình đang lỗi. Bậc thang thường tăng 2 phút, 10 phút, 1 giờ, 24 giờ, và lỗi hết tín dụng hoặc hạng loại trong một ngày. Thời gian thử lại do nhà cung cấp nêu không bao giờ bị rút ngắn.",
     "cooldownCeilingDefault": "Mặc định (tối đa 24 giờ)",
     "cooldownCeiling10m": "10 phút",
     "cooldownCeiling1h": "1 giờ",
@@ -770,7 +797,13 @@
     "groupHandleCopyFailed": "Couldn't copy to the clipboard",
     "capUsagePercent": "{used} of {cap} ({pct}%)",
     "capWarning80": "Over 80% of this cap — the server logs a budget alert at this point.",
-    "capExhaustedWarning": "Cap reached — new requests are rejected until the monthly reset."
+    "capExhaustedWarning": "Cap reached — new requests are rejected until the monthly reset.",
+    "modelRoutes": "Mô hình có tuyến riêng",
+    "modelRoutesHint": "Các mô hình này bỏ qua cài đặt bên trên. Thay đổi trên trang mô hình.",
+    "modelRoutesReset": "Đặt lại",
+    "modelRoutesResetAll": "Đặt lại tất cả",
+    "proxyInherited": "Đang dùng từ {source}. Để trống ô để giữ nguyên.",
+    "proxyFromEnvLocked": "{source} được đặt trên máy chủ và được ưu tiên hơn ô này."
   },
   "backups": {
     "title": "Backups",
@@ -895,7 +928,47 @@
     "sortHint": "Sắp xếp chỉ áp dụng cho {count} hàng đã tải",
     "cacheHitRate": "Tỷ lệ trúng bộ nhớ đệm",
     "cacheSavedTokens": "Tiết kiệm {tokens} token",
-    "cacheHitRateHint": "{hits} lần trúng so với {misses} lần trượt kể từ khi máy chủ khởi động · tránh được {requests} lượt gọi nhà cung cấp"
+    "cacheHitRateHint": "{hits} lần trúng so với {misses} lần trượt kể từ khi máy chủ khởi động · tránh được {requests} lượt gọi nhà cung cấp",
+    "wrapped": {
+      "button": "Wrapped 2026",
+      "new": "MỚI",
+      "title": "FreeLLMAPI Wrapped",
+      "retry": "Thử lại",
+      "error": "Không tải được bản tóm tắt Wrapped.",
+      "emptyTitle": "Chưa có hoạt động",
+      "video": {
+        "heading": "Tạo Wrapped {year} của bạn",
+        "intro": "Một video ngắn và ảnh về năm của bạn, kèm nhạc. Máy chủ của chúng tôi tạo video và gửi bạn một liên kết riêng tư trên freellmapi.co. Mất vài phút.",
+        "sendTotals": "Tổng số yêu cầu và token",
+        "sendDaily": "Yêu cầu mỗi ngày",
+        "sendTop": "5 mô hình và nhà cung cấp hàng đầu",
+        "sendTried": "Số mô hình bạn đã thử",
+        "notPrompts": "Không có prompt hay phản hồi",
+        "notEndpoints": "Không có URL endpoint tùy chỉnh hay tên mô hình",
+        "period": "{from} đến {to} · {requests} yêu cầu",
+        "make": "Tạo Wrapped của tôi",
+        "sending": "Đang gửi…",
+        "sampleLabel": "Video Wrapped mẫu với số liệu giả định",
+        "empty": "Hãy gửi vài yêu cầu trong năm nay để tạo video Wrapped của bạn.",
+        "queueTitle": "Bạn đang trong hàng chờ",
+        "readyTitle": "Wrapped của bạn đã sẵn sàng",
+        "queued": "Thứ {position} trong hàng. Khoảng {minutes} phút.",
+        "rendering": "Đang tạo các slide của bạn. Khoảng {minutes} phút.",
+        "ready": "Mở để xem, tải video xuống và lưu ảnh.",
+        "failed": "Đã có lỗi từ phía chúng tôi. Hãy thử lại.",
+        "checking": "Đang kiểm tra trạng thái.",
+        "copy": "Sao chép liên kết",
+        "shareNote": "Đây là liên kết để chia sẻ. Ai có liên kết đều xem được. Liên kết hết hạn vào {date}.",
+        "shareNoteNoDate": "Đây là liên kết để chia sẻ. Ai có liên kết đều xem được.",
+        "open": "Mở Wrapped của tôi",
+        "again": "Thử lại",
+        "errorLimit": "Hôm nay bạn đã tạo nhiều Wrapped. Hãy thử lại vào ngày mai.",
+        "errorBusy": "Nhiều người đang tạo Wrapped lúc này. Hãy thử lại sau vài phút.",
+        "errorSend": "Không kết nối được với dịch vụ Wrapped. Hãy kiểm tra kết nối và thử lại."
+      }
+    },
+    "loadFailedTitle": "Không tải được số liệu phân tích",
+    "loadFailedDescription": "Máy chủ không phản hồi. Dữ liệu của bạn vẫn an toàn."
   },
   "logs": {
     "title": "Nhật ký",
@@ -969,6 +1042,7 @@
     "reasoningHigh": "Cao",
     "thinkingBudget": "Ngân sách suy nghĩ",
     "errorTitle": "Yêu cầu không thành công",
+    "saveFailed": "Không thể lưu cuộc trò chuyện này.",
     "attach": "Đính kèm tệp",
     "addMenu": "Add files and tools",
     "attachTooMany": "Bạn có thể đính kèm tối đa {count} tệp cho mỗi tin nhắn.",
@@ -1069,7 +1143,10 @@
     "searchPlaceholder": "Search models…",
     "providerFilterLabel": "Filter by provider",
     "providerAll": "All providers",
-    "noMatch": "No models match your search."
+    "noMatch": "No models match your search.",
+    "unavailableTitle": "Hiện không khả dụng",
+    "unavailableHint": "Đã tắt, không có khóa, hoặc thuộc một mô hình hợp nhất. Fusion bỏ qua chúng.",
+    "removeMember": "Gỡ"
   },
   "premium": {
     "title": "Cao cấp",
@@ -1338,7 +1415,20 @@
     "strategyBalanced": "Balanced",
     "strategySmartest": "Smartest",
     "strategyFastest": "Fastest",
-    "strategyReliable": "Most reliable"
+    "strategyReliable": "Most reliable",
+    "rules": "Quy tắc từ khoá",
+    "rulesHint": "Thêm mô hình từ danh mục vào chuỗi này theo tên",
+    "rulesInclude": "Thêm mô hình có tên chứa",
+    "rulesIncludePlaceholder": "coder, devstral",
+    "rulesExclude": "Trừ tên có chứa",
+    "rulesExcludePlaceholder": "mini",
+    "rulesMatches": "Đang khớp: {count}",
+    "rulesMore": "+{count} nữa",
+    "rulesNone": "Không có mô hình nào trong danh mục khớp với các từ này.",
+    "rulesNote": "Mô hình mới phù hợp sẽ vào chuỗi này khi danh mục cập nhật. Mô hình bạn đã xoá sẽ không được thêm lại.",
+    "rulesSaved": "Thêm: {words}",
+    "rulesSavedHint": "Mô hình trong danh mục có các từ này trong tên sẽ tự động vào chuỗi này.",
+    "rulesFailed": "Không lưu được quy tắc từ khoá."
   },
   "updates": {
     "versionAvailable": "Đã có phiên bản {version}",
@@ -1348,7 +1438,10 @@
     "offline": "Kiểm tra kết nối internet rồi thử lại.",
     "storeTitle": "Bản cập nhật đến từ Microsoft Store",
     "storeDetail": "Đừng dùng tệp cài đặt .exe. Tệp này cài một ứng dụng thứ hai với dữ liệu riêng.",
-    "openStore": "Mở Store"
+    "openStore": "Mở Store",
+    "checksOffTitle": "Kiểm tra cập nhật đang tắt",
+    "checksOffDetail": "Máy chủ đặt FREELLMAPI_UPDATE_CHECK=off.",
+    "checksOffSwitch": "Đã bị tắt bởi cài đặt máy chủ."
   },
   "search": {
     "tab": "Search",
